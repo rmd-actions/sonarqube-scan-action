@@ -1,4 +1,4 @@
-import { g as getExecOutput, a as addPath, i as info, s as setOutput, b as setFailed, e as exec, c as startGroup, d as endGroup } from './core-u865svwK.js';
+import { g as getExecOutput, a as addPath, i as info, s as setOutput, b as setFailed, e as exec, c as startGroup, d as endGroup } from './core-w6vZwEji.js';
 import * as fs from 'fs';
 import * as path from 'path';
 import 'os';
@@ -50,6 +50,20 @@ import 'timers';
 // along with this program; if not, write to the Free Software Foundation,
 // Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
+
+/**
+ * Resolve the server to download the build wrapper from.
+ * SONAR_HOST_URL takes precedence, otherwise SonarQube Cloud is assumed,
+ * using SONAR_REGION to select the region (same as the scanner).
+ */
+function getSonarHostUrl({ SONAR_HOST_URL, SONAR_REGION }) {
+  if (SONAR_HOST_URL) {
+    return SONAR_HOST_URL.replace(/\/$/, "");
+  }
+  return SONAR_REGION?.trim().toLowerCase() === "us"
+    ? "https://sonarqube.us"
+    : "https://sonarcloud.io";
+}
 
 /**
  * Compute all names and paths related to the build wrapper
@@ -177,18 +191,14 @@ async function installMacOSPackages() {
  * These RUNNER_XX env variables come from GitHub by default.
  * See https://docs.github.com/en/actions/reference/workflows-and-actions/variables#default-environment-variables
  *
- * If SONAR_HOST_URL is omitted, we assume sonarcloud.io
+ * If SONAR_HOST_URL is omitted, we assume SonarQube Cloud (region given by SONAR_REGION)
  */
 function getEnvVariables() {
-  const sonarHostUrl = process.env.SONAR_HOST_URL
-    ? process.env.SONAR_HOST_URL.replace(/\/$/, "")
-    : "https://sonarcloud.io";
-
   return {
     runnerOS: process.env.RUNNER_OS,
     runnerArch: process.env.RUNNER_ARCH,
     runnerTemp: process.env.RUNNER_TEMP,
-    sonarHostUrl,
+    sonarHostUrl: getSonarHostUrl(process.env),
   };
 }
 
