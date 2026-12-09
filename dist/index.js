@@ -1,4 +1,4 @@
-import { i as info, f as debug, m as mkdirP, h as cp, H as HttpClient, r as rmRF, w as which, e as exec, j as isDebug, k as warning, l as setSecret, a as addPath, b as setFailed, n as getInput, o as getBooleanInput, p as core } from './core-u865svwK.js';
+import { i as info, f as debug, m as mkdirP, h as cp, H as HttpClient, r as rmRF, w as which, e as exec, j as isDebug, k as warning, l as setSecret, a as addPath, b as setFailed, n as getInput, o as getBooleanInput, p as core } from './core-w6vZwEji.js';
 import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as os from 'os';
@@ -4077,7 +4077,7 @@ async function run() {
     if (sonarcloudUrl) {
       warning(
         "The SONARCLOUD_URL environment variable is deprecated and will be removed in a future version. " +
-          "Regular users should not set it; use SONAR_REGION=us for the US region. " +
+          "Regular users should not set it; use SONAR_REGION=us or SONAR_REGION=au for the US or AU region. " +
           "For advanced needs, pass -Dsonar.scanner.sonarcloudUrl and -Dsonar.scanner.apiBaseUrl via the args input."
       );
     }
@@ -4098,5 +4098,5 @@ async function run() {
   }
 }
 
-run();
+await run();
 //# sourceMappingURL=index.js.map
